@@ -1,0 +1,203 @@
+trailing_comma_1:
+  description: "A trailing comma, left like a corpse at the end of a SELECT list. The parser gags, unable to proceed."
+  sql: "SELECT id, name, FROM t"
+
+trailing_comma_2:
+  description: "A subquery undone by an extra comma — the echo of syntax gone mad."
+  sql: "SELECT id FROM t WHERE id IN (SELECT id, FROM t)"
+
+unterminated_string_1:
+  description: "A lonely quote opened the ritual and was never closed. The parser howls into the void."
+  sql: "SELECT 'unterminated FROM t"
+
+unterminated_string_2:
+  description: "O’Reilly — cursed by the apostrophe. The parser impales itself upon the single quote."
+  sql: "SELECT name FROM t WHERE name = 'O'Reilly"
+
+bracketed_identifier_1:
+  description: "Square brackets — relics of ancient SQL dialects — forbidden sigils in Spark’s sacred grammar."
+  sql: "SELECT [id], [name] FROM t"
+
+invalid_token_1:
+  description: "The accursed '$$' symbol — an unholy glyph that no parser dares interpret."
+  sql: "SELECT id $$ name FROM t"
+
+invalid_token_2:
+  description: "The heretical '++' — a C relic intruding upon the SQL tomb. The parser recoils."
+  sql: "SELECT id ++ name FROM t"
+
+bad_parentheses_1:
+  description: "A parenthesis opened and never closed. The parser feels the cold breath of imbalance."
+  sql: "SELECT (id FROM t"
+
+bad_parentheses_2:
+  description: "Too many parentheses — a tangle of syntax from which no AST can emerge."
+  sql: "SELECT id)) FROM t"
+
+bad_function_call_1:
+  description: "SUM invoked without its closing rite. The function bleeds out mid-incantation."
+  sql: "SELECT SUM(id FROM t"
+
+bad_function_call_2:
+  description: "An argument missing — the spell of SUBSTR incomplete, its power dissipated."
+  sql: "SELECT SUBSTR(name, 1, ) FROM t"
+
+bad_join_1:
+  description: "A JOIN left dangling in eternal limbo — no table, no salvation."
+  sql: "SELECT * FROM t JOIN u ON t.id = u.id JOIN"
+
+bad_join_2:
+  description: "A LEFT JOIN without its counterpart — a half-conjured monstrosity."
+  sql: "SELECT * FROM t LEFT JOIN ON t.id = u.id"
+
+reserved_keyword_1:
+  description: "SELECT and FROM masquerade as columns — a recursion so deep, even the parser screams."
+  sql: "SELECT select, from FROM t"
+
+reserved_keyword_2:
+  description: "‘order’ is not your servant; it is a reserved incantation, and it strikes back."
+  sql: "SELECT order FROM t"
+
+bad_brackets_1:
+  description: "An open bracket left unclosed — a small madness in square form."
+  sql: "SELECT col[ FROM t"
+
+bad_brackets_2:
+  description: "Malformed index — numbers without purpose, syntax without mercy."
+  sql: "SELECT col[1 2] FROM t"
+
+bad_case_1:
+  description: "A CASE opened but never ended — a conditional lost to eternity."
+  sql: "SELECT CASE WHEN score > 10 THEN 'high' ELSE 'low' FROM t"
+
+bad_case_2:
+  description: "WHEN missing, logic adrift — a CASE that forgot what it was judging."
+  sql: "SELECT CASE score > 10 THEN 'high' ELSE 'low' END FROM t"
+
+malformed_subquery_1:
+  description: "A subquery that selects nothing — the parser gazes into the abyss."
+  sql: "SELECT * FROM t WHERE id IN (SELECT FROM t)"
+
+malformed_subquery_2:
+  description: "A missing comma between id and name — the smallest sin, yet unforgivable."
+  sql: "SELECT * FROM (SELECT id name FROM t) x"
+
+missing_groupby_1:
+  description: "GROUP BY, followed by the void — the parser waits for what never comes."
+  sql: "SELECT id FROM t GROUP BY"
+
+missing_orderby_1:
+  description: "ORDER BY with nothing to order — futility itself made syntax."
+  sql: "SELECT id FROM t ORDER BY"
+
+double_comma_1:
+  description: "Two commas in a row — a nervous twitch of the typist immortalized in failure."
+  sql: "SELECT id,, name FROM t"
+
+misplaced_comma_1:
+  description: "A comma before FROM — misplaced punctuation, eternal damnation."
+  sql: "SELECT id, name FROM, t"
+
+bad_comment_1:
+  description: "A comment begun and never ended — whispers trapped forever in the code."
+  sql: "SELECT id /* comment FROM t"
+
+bad_comment_2:
+  description: "A line comment split across the dark — the newline severs more than text."
+  sql: "SELECT id -- comment\nname FROM t"
+
+bad_identifier_1:
+  description: "A double quote never closed — the parser loses its grip on reality."
+  sql: "SELECT \"id FROM t"
+
+bad_identifier_2:
+  description: "A backtick without purpose — the alias left dangling in semantic limbo."
+  sql: "SELECT `id` name FROM t"
+
+bad_literal_1:
+  description: "A number that tried to be a word — abomination in token form."
+  sql: "SELECT 123abc FROM t"
+
+bad_literal_2:
+  description: "‘0xG’ — the cursed glyph. The parser shrieks, for it knows not what that means."
+  sql: "SELECT 0xG FROM t"
+
+bad_semicolon_1:
+  description: "Two statements divided by a semicolon — a heresy Spark refuses to parse."
+  sql: "SELECT id FROM t; SELECT name FROM t"
+
+vendor_syntax_1:
+  description: "‘TOP 10’ — the foreign tongue of SQL Server. Spark rejects such witchcraft."
+  sql: "SELECT TOP 10 * FROM t"
+
+vendor_syntax_2:
+  description: "‘ROWNUM’ — a ghost from Oracle, banished from Spark’s pure land."
+  sql: "SELECT * FROM t WHERE ROWNUM < 10"
+
+bad_window_1:
+  description: "An OVER clause missing its soul — no partition, no salvation."
+  sql: "SELECT row_number() OVER (PARTITION BY) FROM t"
+
+bad_window_2:
+  description: "A lag function missing an argument — time stands still."
+  sql: "SELECT lag(value, ) OVER (ORDER BY id) FROM t"
+
+bad_cast_1:
+  description: "CAST without a type — the shapeshift failed, the form remains lost."
+  sql: "SELECT CAST(id AS ) FROM t"
+
+bad_cast_2:
+  description: "PostgreSQL’s :: operator — an outsider symbol not recognized in Spark’s chapel."
+  sql: "SELECT id::int FROM t"
+
+bad_escape_1:
+  description: "A backslash runs wild — the literal collapses into chaos."
+  sql: "SELECT 'line1\\nline2 FROM t"
+
+bad_json_1:
+  description: "Field access wrapped in single quotes — forbidden sorcery."
+  sql: "SELECT json_col.'name' FROM t"
+
+bad_json_2:
+  description: "The Postgres ‘->’ operator — a relic from another world, rejected on sight."
+  sql: "SELECT json_col->'name' FROM t"
+
+bad_parentheses_3:
+  description: "A table wrapped in parentheses — an unnatural containment. The parser panics."
+  sql: "SELECT * FROM (t) u"
+
+bad_identifier_symbol:
+  description: "A column name bearing forbidden runes (‘#’) — Spark’s grammar refuses to speak it."
+  sql: "SELECT _#id FROM t"
+
+host_code_injection:
+  description: "Java code inside SQL — a cursed hybrid the parser refuses to summon."
+  sql: "SELECT java.time.LocalDate.now() FROM t"
+
+bad_like_1:
+  description: "LIKE without quotes — a patternless invocation. The parser sees only madness."
+  sql: "SELECT * FROM t WHERE name LIKE %"
+
+bad_rlike_1:
+  description: "RLIKE with parentheses — a ritual performed incorrectly, results unspeakable."
+  sql: "SELECT * FROM t WHERE name RLIKE (abc)"
+
+bad_distinct_1:
+  description: "DISTINCT followed by a comma — contradiction incarnate."
+  sql: "SELECT DISTINCT, name FROM t"
+
+bad_cte_1:
+  description: "A CTE with a trailing comma — recursive madness in YAML form."
+  sql: "WITH cte AS (SELECT id, FROM t) SELECT * FROM cte"
+
+bad_cte_2:
+  description: "WITH without AS — a lonely clause, stripped of meaning."
+  sql: "WITH cte SELECT * FROM t"
+
+bad_aliasing_1:
+  description: "Alias misplaced — a whisper of structure that collapses into gibberish."
+  sql: "SELECT id name, FROM t"
+
+bad_union_1:
+  description: "A UNION whose second SELECT forgot its fields — the two sides can never be joined."
+  sql: "SELECT id FROM t UNION SELECT FROM u"
